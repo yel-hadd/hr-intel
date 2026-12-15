@@ -21,7 +21,7 @@ The setup follows [Apify's MCP documentation](https://docs.apify.com/platform/in
 | Gemini CLI | `npx skills` | extension, OAuth | `ask_user` | no |
 | VS Code (Copilot), Grok Build, OpenCode, others | `npx skills` | your agent's MCP config, OAuth | your agent's question tool or a numbered list | no |
 
-Where there is no spend hook, two things guard your spend: the approval question, and the `maxTotalChargeUsd` cap on every run. Skills never start a paid run without your yes.
+Where there is no spend hook, two things guard your spend: the approval question, and the `maxTotalChargeUsd` and `maxItems` caps on every run. Skills never start a paid run without your yes.
 
 ## Claude Code
 

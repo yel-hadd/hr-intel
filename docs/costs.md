@@ -18,8 +18,8 @@ HR Intel itself is free (MIT). Paid runs bill your Apify account per result ("pa
 **The agent's model usage is extra.** Skills read short field lists in pages of up to 50 items to keep this down. In testing, a full salary benchmark (two runs, 150 postings, cleaning, stats, report) used about $1.30 of Claude Opus API-priced usage in Claude Code, and $0.02 on Apify. On a Claude subscription this counts toward your plan's usage instead.
 
 **Controls:**
-- Every run passes `maxTotalChargeUsd` (2 × the estimate, at least the Actor's minimum, never above your limit).
-- Claude Code: a hook blocks any run without a cap or above your limit (`/plugin configure hr-intel`, default $5).
+- Every run passes `maxTotalChargeUsd` (2 × the estimate, at least the Actor's minimum, never above your limit) and `maxItems` (pay-per-result Actors ignore the dollar cap).
+- Claude Code: a hook blocks any run missing either cap or above your limit (`/plugin configure hr-intel`, default $5).
 - Apify Console → Settings → Limits lets you set a monthly account-wide spending limit.
 - Exact charges per run: Apify Console → Runs.
 

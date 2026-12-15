@@ -28,7 +28,7 @@ TIMEOUT_S = 120  # big Ashby boards with pay data have taken 46 s to serve
 
 class Unreachable(Exception):
     """The board host timed out or failed, so we cannot tell whether the board exists."""
-USER_AGENT = "hr-intel/0.1 (+https://github.com/yel-hadd/hr-intel)"
+USER_AGENT = "hr-intel (+https://github.com/yel-hadd/hr-intel)"
 
 
 def get_json(url):
@@ -49,7 +49,7 @@ def get_json(url):
         raise Unreachable(f"{url}: {e}") from e
 
 
-ATS_URL = re.compile(r"(greenhouse\.io|lever\.co|ashbyhq\.com)/(?:embed/job_board\?for=|v1/boards/|v0/postings/|posting-api/job-board/)?([A-Za-z0-9_.-]+)")
+ATS_URL = re.compile(r"(eu\.)?(greenhouse\.io|lever\.co|ashbyhq\.com)/(?:embed/job_board\?for=|v1/boards/|v0/postings/|posting-api/job-board/)?([A-Za-z0-9_.-]+)")
 
 
 def slug_variants(name_or_url):
@@ -57,18 +57,21 @@ def slug_variants(name_or_url):
     s = name_or_url.strip()
     m = ATS_URL.search(s)
     if m:
-        ats = {"greenhouse.io": "greenhouse", "lever.co": "lever", "ashbyhq.com": "ashby"}[m.group(1)]
+        ats = {"greenhouse.io": "greenhouse", "lever.co": "lever", "ashbyhq.com": "ashby"}[m.group(2)]
         # Companies switch ATS and leave old links around: try the same board name on the others too.
-        return [(ats, m.group(2))] + [(o, m.group(2)) for o in ("greenhouse", "lever", "ashby") if o != ats]
-    base = re.sub(r"https?://(www\.)?", "", s).split("/")[0].split(".")[0].lower()
+        others = [(o, m.group(3)) for o in ("greenhouse", "lever", "ashby") if o != ats]
+        return [(ats + ("-eu" if m.group(1) else ""), m.group(3))] + others
+    host = re.sub(r"https?://", "", s).split("/")[0].lower()
+    # careers.acme.com and jobs.acme.com name the company in the second label
+    base = re.sub(r"^(www|careers|jobs|apply|join|work)\.(?=[^.]+\.)", "", host).split(".")[0]
     compact = re.sub(r"[^a-z0-9]", "", base)
     dashed = re.sub(r"[^a-z0-9]+", "-", base).strip("-")
     names = list(dict.fromkeys([compact, dashed, compact + "jobs", compact + "careers", compact + "hq"]))
     return [(ats, n) for n in names for ats in ("greenhouse", "lever", "ashby")]
 
 
-def norm_greenhouse(board):
-    data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/departments")
+def norm_greenhouse(board, host="boards-api.greenhouse.io"):
+    data = get_json(f"https://{host}/v1/boards/{board}/departments")
     if not data or "departments" not in data:
         return None
     jobs = {}
@@ -83,8 +86,8 @@ def norm_greenhouse(board):
     return list(jobs.values())
 
 
-def norm_lever(board):
-    data = get_json(f"https://api.lever.co/v0/postings/{board}?mode=json")
+def norm_lever(board, host="api.lever.co"):
+    data = get_json(f"https://{host}/v0/postings/{board}?mode=json")
     if not isinstance(data, list) or not data:
         return None
     out = []
@@ -126,7 +129,10 @@ def norm_ashby(board):
     return out
 
 
-FETCHERS = {"greenhouse": norm_greenhouse, "lever": norm_lever, "ashby": norm_ashby}
+FETCHERS = {"greenhouse": norm_greenhouse, "lever": norm_lever, "ashby": norm_ashby,
+            # EU-hosted boards (job-boards.eu.greenhouse.io, jobs.eu.lever.co) live on separate APIs
+            "greenhouse-eu": lambda b: norm_greenhouse(b, "boards-api.eu.greenhouse.io"),
+            "lever-eu": lambda b: norm_lever(b, "api.eu.lever.co")}
 
 
 def fetch(target):
@@ -186,6 +192,11 @@ def self_test():
     assert slug_variants("https://job-boards.greenhouse.io/hubspotjobs")[0] == ("greenhouse", "hubspotjobs")
     assert slug_variants("https://jobs.lever.co/plaid") == [("lever", "plaid"), ("greenhouse", "plaid"), ("ashby", "plaid")]
     assert ("lever", "acme-corp") in slug_variants("Acme Corp")
+    assert slug_variants("https://careers.hubspot.com")[0] == ("greenhouse", "hubspot")
+    assert slug_variants("https://jobs.netflix.com/search")[0] == ("greenhouse", "netflix")
+    assert slug_variants("https://jobs.com")[0] == ("greenhouse", "jobs")  # bare domain is the company
+    assert slug_variants("https://jobs.eu.lever.co/acme")[:2] == [("lever-eu", "acme"), ("greenhouse", "acme")]
+    assert slug_variants("https://job-boards.eu.greenhouse.io/acme")[0] == ("greenhouse-eu", "acme")
     a = {"fetched_at": "2026-01-01", "jobs": [{"id": "1", "title": "A", "department": "Eng", "location": "X"},
                                               {"id": "2", "title": "B", "department": "Sales", "location": "Y"}]}
     b = {"fetched_at": "2026-02-01", "jobs": [{"id": "2", "title": "B", "department": "Sales", "location": "Y"},
@@ -210,6 +221,39 @@ def self_test():
         assert fetch("https://jobs.ashbyhq.com/plaid")["ats"] == "lever"  # moved ATS: fallback is fine
     finally:
         FETCHERS.update(saved)
+    # Parsers, on trimmed real payload shapes
+    fixtures = {
+        "greenhouse": {"departments": [
+            {"name": "Eng", "jobs": [{"id": 1, "title": "SWE", "location": {"name": "NYC"}, "absolute_url": "u",
+                                      "first_published": "2026-11-01T00:00:00-05:00"}]},
+            {"name": None, "jobs": [{"id": 1, "title": "SWE"}]}]},  # same job under two departments
+        "lever": [{"id": "a", "text": "AE", "categories": {"team": "Sales", "location": "Berlin"}, "workplaceType": "remote",
+                   "hostedUrl": "u", "createdAt": 1767225600000,
+                   "salaryRange": {"min": 50000, "max": 60000, "currency": "EUR", "interval": "per-year-salary"}}],
+        "ashby": {"jobs": [
+            {"id": "x", "title": "PM", "department": "All Departments", "team": "Product", "location": "Remote",
+             "isRemote": True, "jobUrl": "u", "publishedAt": "2026-11-02T00:00:00Z", "compensation": {"compensationTiers": [
+                 {"components": [{"compensationType": "Salary", "minValue": 100000, "maxValue": 120000,
+                                  "currencyCode": "USD", "interval": "1 YEAR"}]}]}},
+            {"id": "hidden", "title": "Unlisted", "isListed": False}]},
+    }
+    urls, real_get = [], globals()["get_json"]
+    def fake_get(url):
+        urls.append(url)
+        return fixtures[next(k for k in fixtures if k in url)]
+    try:
+        globals()["get_json"] = fake_get
+        gh = norm_greenhouse("b")
+        assert len(gh) == 1 and gh[0]["department"] == "Eng" and gh[0]["location"] == "NYC", gh
+        lv = norm_lever("b")[0]
+        assert lv["department"] == "Sales" and lv["remote"] and lv["published"].startswith("2026-01-01"), lv
+        assert lv["pay"] == {"min": 50000, "max": 60000, "currency": "EUR", "interval": "per-year-salary"}
+        ash = norm_ashby("b")
+        assert len(ash) == 1 and ash[0]["department"] == "Product" and ash[0]["pay"]["min"] == 100000, ash
+        FETCHERS["lever-eu"]("b")
+        assert urls[-1].startswith("https://api.eu.lever.co/"), urls[-1]
+    finally:
+        globals()["get_json"] = real_get
     print("ats_jobs self-test: ok")
 
 
@@ -218,6 +262,9 @@ def main(argv):
         self_test()
         return 0
     if len(argv) >= 2 and argv[0] == "fetch":
+        if argv[-1] == "--out":
+            print("--out needs a file path.", file=sys.stderr)
+            return 2
         try:
             snap = fetch(argv[1])
         except Unreachable as e:
@@ -232,12 +279,21 @@ def main(argv):
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
             json.dump(snap, f, indent=1)
+        asked = slug_variants(argv[1])[0][0]
+        if ATS_URL.search(argv[1]) and snap["ats"] != asked:
+            print(f"WARNING: no board at the {asked} URL; found {snap['ats']} board '{snap['board']}' instead. "
+                  "Check the roles and locations belong to the same company before using it.")
         print(summarize(snap))
         print(f"Snapshot saved: {out}")
         return 0
     if len(argv) == 3 and argv[0] == "diff":
-        with open(argv[1], encoding="utf-8") as f1, open(argv[2], encoding="utf-8") as f2:
-            print_diff(diff(json.load(f1), json.load(f2)))
+        try:
+            with open(argv[1], encoding="utf-8") as f1, open(argv[2], encoding="utf-8") as f2:
+                old, new = json.load(f1), json.load(f2)
+        except (OSError, json.JSONDecodeError) as e:
+            print(f"Could not read snapshot: {e}", file=sys.stderr)
+            return 2
+        print_diff(diff(old, new))
         return 0
     print(__doc__)
     return 2

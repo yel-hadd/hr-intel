@@ -33,6 +33,6 @@ jobs:
           node-version: "22"
       - name: Claude plugin validation
         run: |
-          npm install -g @anthropic-ai/claude-code
+          npm install -g @anthropic-ai/claude-code@2.1.348  # pinned: a new CLI must not break CI on its own
           claude plugin validate --strict ./hr-intel
           claude plugin validate --strict .

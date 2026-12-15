@@ -26,7 +26,7 @@ Real output from these skills is in [examples/](examples/).
 ### Safe by design
 
 - **You approve every paid run.** Each skill shows the plan, the estimated cost and a hard cap, then asks one question (Claude Code's `AskUserQuestion`, or your agent's equivalent). Nothing runs on a guess.
-- **Hard spend caps.** Every Apify run carries `maxTotalChargeUsd`. In Claude Code a hook blocks any run without a cap or above your limit (default $5).
+- **Hard spend caps.** Every Apify run carries `maxTotalChargeUsd` and `maxItems` (pay-per-result Actors only obey the second). In Claude Code a hook blocks any run missing either or above your limit (default $5).
 - **Free first.** Public ATS boards are read directly at no cost. Paid Actors are the fallback.
 - **Personal data is gated.** Sourcing asks for the purpose, the candidates' region and the retention period once per conversation, adds GDPR notice text for EU/UK, writes a delete-by date, and only drafts outreach. You send it.
 
@@ -143,7 +143,7 @@ Claude Code, Claude Desktop, claude.ai and Codex install it as a plugin. Gemini 
 They are percentiles of pay ranges posted in current job ads, filtered to matching titles and locations, with the sample size shown. Posted pay is not paid pay, and US pay-transparency states are over-represented. Use the bands as a market signal next to a compensation survey.
 
 **Can it spend money without asking?**
-No. Each skill shows the plan, the estimated cost and a hard cap, then waits for your approval. Every Apify run carries a spend cap, and in Claude Code a hook blocks any run without one or above your limit (default $5).
+No. Each skill shows the plan, the estimated cost and a hard cap, then waits for your approval. Every Apify run carries a spend cap and an item cap, and in Claude Code a hook blocks any run without them or above your limit (default $5).
 
 **Is it legal to collect candidate data this way?**
 Job postings and aggregate reviews are low-risk public data. Candidate profiles are personal data, and scraping LinkedIn may breach its terms. The sourcing skill asks for purpose, region and retention first, adds GDPR notice text for EU and UK candidates and only drafts outreach. Read [docs/COMPLIANCE.md](docs/COMPLIANCE.md); it is not legal advice.
