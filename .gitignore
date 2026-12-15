@@ -1,0 +1,10 @@
+# Data the skills write in a user's working folder
+hr-intel-data/
+hr-intel-reports/
+hr-intel.config.md
+# Local tooling
+.env
+__pycache__/
+*.pyc
+.DS_Store
+hr-intel/evals/results/

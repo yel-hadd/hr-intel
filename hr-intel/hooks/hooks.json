@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*apify.*__call-actor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/cap_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

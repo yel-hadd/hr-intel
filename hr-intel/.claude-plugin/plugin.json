@@ -1,0 +1,41 @@
+{
+  "name": "hr-intel",
+  "displayName": "HR Intel",
+  "version": "0.1.0",
+  "description": "Live labor-market data for HR teams: salary benchmarks, competitor hiring signals, employer reviews, market-grounded job descriptions and candidate sourcing, powered by Apify. Every paid run is estimated, capped and approved by you first.",
+  "author": {
+    "name": "Yassine El Haddad",
+    "url": "https://github.com/yel-hadd"
+  },
+  "homepage": "https://github.com/yel-hadd/hr-intel",
+  "repository": "https://github.com/yel-hadd/hr-intel",
+  "license": "MIT",
+  "keywords": [
+    "hr",
+    "recruiting",
+    "talent-acquisition",
+    "compensation",
+    "salary-benchmarking",
+    "employer-branding",
+    "sourcing",
+    "apify",
+    "mcp"
+  ],
+  "userConfig": {
+    "max_run_usd": {
+      "type": "string",
+      "title": "Hard cap per Apify run (USD)",
+      "description": "The guard hook blocks any Apify Actor run whose spend cap (maxTotalChargeUsd) is missing or above this value. Skills still ask you before every paid run.",
+      "default": "5"
+    }
+  },
+  "privacyPolicyUrl": "https://github.com/yel-hadd/hr-intel/blob/main/docs/PRIVACY.md",
+  "network": {
+    "hosts": [
+      "mcp.apify.com",
+      "boards-api.greenhouse.io",
+      "api.lever.co",
+      "api.ashbyhq.com"
+    ]
+  }
+}

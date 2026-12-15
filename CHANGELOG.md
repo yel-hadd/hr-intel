@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0 (2026-12-15)
+
+First release.
+
+- Six skills: `setting-up-hr-intel`, `benchmarking-salaries`, `tracking-competitor-hiring`, `analyzing-employer-reviews`, `writing-job-descriptions`, `sourcing-candidates`.
+- Approval gate shared by every paid skill: plan, cost estimate and hard cap, then one question before any Apify run.
+- Claude Code spend guard hook (`max_run_usd`, default $5).
+- Free competitor tracking from public Greenhouse, Lever and Ashby boards, with snapshot diffs (`ats_jobs.py`).
+- Salary percentiles from posted ranges (`salary_stats.py`).
+- Apify MCP connection set up as Apify recommends: OAuth sign-in (no token in any file) and an explicit tool list.
+- Claude Code and Codex plugin manifests and marketplaces; Gemini CLI extension for the Apify server; Agent Skills install via `npx skills`.
+- 11 behaviour evals with Apify mocks; three example reports from real runs.

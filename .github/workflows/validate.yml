@@ -1,0 +1,38 @@
+name: Validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint skills and gate block
+        run: python3 scripts/lint_skills.py
+      - name: Script self-tests
+        run: |
+          python3 hr-intel/hooks/cap_guard.py --self-test
+          python3 hr-intel/skills/benchmarking-salaries/scripts/salary_stats.py --self-test
+          python3 hr-intel/skills/tracking-competitor-hiring/scripts/ats_jobs.py --self-test
+      - name: JSON manifests parse
+        run: |
+          for f in .claude-plugin/marketplace.json .agents/plugins/marketplace.json gemini-extension.json \
+                   hr-intel/.claude-plugin/plugin.json hr-intel/.codex-plugin/plugin.json hr-intel/.mcp.json hr-intel/hooks/hooks.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Claude plugin validation
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate --strict ./hr-intel
+          claude plugin validate --strict .
