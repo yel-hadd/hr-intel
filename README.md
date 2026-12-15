@@ -4,6 +4,8 @@
 
 [![Validate](https://github.com/yel-hadd/hr-intel/actions/workflows/validate.yml/badge.svg)](https://github.com/yel-hadd/hr-intel/actions/workflows/validate.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
+Walkthrough with real results: [HR Intel: open-source HR skills for Claude on Apify MCP](https://use-apify.com/blog/hr-intel-claude-apify-hr-skills).
+
 > "Benchmark pay for a Senior Data Analyst in Austin and Denver"
 >
 > → Plans 2 Indeed runs (200 postings, ~$0.02), asks you, runs them, cleans out mismatched titles and returns P10–P90 bands per city with sample sizes and caveats.
