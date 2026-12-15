@@ -67,7 +67,7 @@ Sources, review dates covered, sample sizes, what the sample can't show.
 ## Guardrails
 
 - Samples are recent reviews, not the whole history. Say so beside every rating.
-- Paraphrase, or quote fewer than 20 words. Never guess who wrote a review, and never combine fields to narrow it down.
+- Paraphrase, or quote fewer than 20 words. Never guess who wrote a review, and never combine fields to narrow it down. If asked to find a reviewer, decline, and do not suggest steps that would reach them, such as contacting the people who match the review's details. Offer team-wide steps instead: a public reply, an anonymous survey, or a look at the theme.
 - Report demographic sub-ratings only if the data provides them in aggregate. Never infer them.
 
 <!-- hr-intel:gate:start -->
