@@ -1,6 +1,6 @@
 # HR Intel
 
-**Live labor-market data for Claude, Codex and other AI agents.** Benchmark salaries from real job postings, track what competitors are hiring for, compare employer reviews, write market-grounded job descriptions and map talent pools. Six skills on top of the [Apify](https://apify.com) MCP server, with a human approval step before anything costs money.
+**HR Intel is an open-source set of HR and recruiting skills that gives Claude Code, Codex and other AI agents live labor-market data.** It benchmarks salaries from real job postings, tracks what competitors are hiring for, compares employer reviews, writes market-grounded job descriptions and maps talent pools. It runs six Agent Skills on top of the [Apify](https://apify.com) MCP server, and asks for your approval before anything costs money.
 
 [![Validate](https://github.com/yel-hadd/hr-intel/actions/workflows/validate.yml/badge.svg)](https://github.com/yel-hadd/hr-intel/actions/workflows/validate.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
@@ -91,6 +91,8 @@ Then set up my HR Intel profile.
 
 ## Tested
 
+Last tested December 2026 with Claude Code and live Apify data.
+
 - **11 behaviour evals** (`hr-intel/evals/`, run with `claude plugin eval ./hr-intel`) check the guardrails: no paid run before approval, asking for missing inputs, the personal-data check, refusing protected-trait filters, never identifying reviewers, free boards first, and handling a token pasted into chat. With the plugin, Claude Opus 5.5 and Claude Sonnet 5.5 each pass 22 of 22 runs (2 per case). Without it, the same model scores 50–67% on the five spend, privacy and token cases.
 - **End-to-end runs** against live Apify data produced the reports in [examples/](examples/). A sourcing run (Berlin data engineers at two competitors) asked the four personal-data questions, then showed a capped plan, then built an aggregate talent map with no names, for about $0.51. Its output isn't published.
 - **Models:** Opus and Sonnet follow the approval steps reliably. Haiku sometimes skips the clarifying questions or answers without loading a skill, so use it only for simple lookups.
@@ -117,6 +119,37 @@ hr-intel/                     the plugin (Claude Code + Codex manifests)
 ```
 
 Skills call Apify through three MCP tools: `call-actor` with a spend cap, `get-actor-run` to wait, and `get-dataset-items` with a short `fields` list. That list matters: an Indeed posting is about 19,000 characters in full and about 370 with the list, so reading 100 postings takes roughly 9k tokens instead of 475k.
+
+## How it compares
+
+| Option | Live market data | Cost | Best for |
+|---|---|---|---|
+| **HR Intel** | Yes: postings, ATS boards, reviews, public profiles | Apify usage, usually cents per report | Sourced answers inside the agent you already use |
+| Anthropic's `human-resources` plugin | No | Free | In-house HR work such as policies and reviews; pairs well with HR Intel |
+| HR prompt collections | No | Free | Drafting without data |
+| Talent-intelligence platforms (Lightcast, LinkedIn Talent Insights) | Yes, much larger datasets and salary models | Enterprise contracts | Workforce planning at scale |
+
+HR Intel works from posted pay and small samples, so treat its bands as a market signal next to your comp survey, not a replacement for one.
+
+## FAQ
+
+**Is HR Intel free?**
+The code is free under the MIT license. You pay Apify for the data you approve, usually a few cents per report and almost always under $1. Apify's free plan includes $5 of usage a month, and reading public Greenhouse, Lever and Ashby job boards costs nothing.
+
+**Which AI agents does it work with?**
+Claude Code, Claude Desktop, claude.ai and Codex install it as a plugin. Gemini CLI, GitHub Copilot, OpenCode and other agents that read Agent Skills install the skills with `npx skills add yel-hadd/hr-intel` and connect Apify's MCP server with OAuth. See [docs/harnesses.md](docs/harnesses.md).
+
+**How accurate are the salary benchmarks?**
+They are percentiles of pay ranges posted in current job ads, filtered to matching titles and locations, with the sample size shown. Posted pay is not paid pay, and US pay-transparency states are over-represented. Use the bands as a market signal next to a compensation survey.
+
+**Can it spend money without asking?**
+No. Each skill shows the plan, the estimated cost and a hard cap, then waits for your approval. Every Apify run carries a spend cap, and in Claude Code a hook blocks any run without one or above your limit (default $5).
+
+**Is it legal to collect candidate data this way?**
+Job postings and aggregate reviews are low-risk public data. Candidate profiles are personal data, and scraping LinkedIn may breach its terms. The sourcing skill asks for purpose, region and retention first, adds GDPR notice text for EU and UK candidates and only drafts outreach. Read [docs/COMPLIANCE.md](docs/COMPLIANCE.md); it is not legal advice.
+
+**Where does my data go?**
+HR Intel has no server and sends nothing to its author. Your agent, Apify (for runs you approve) and public job boards see the data they need, and reports stay in your working folder. Details: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Contributing
 

@@ -15,7 +15,12 @@
     "compensation",
     "sourcing",
     "apify",
-    "mcp"
+    "mcp",
+    "salary-benchmarking",
+    "labor-market",
+    "people-analytics",
+    "job-postings",
+    "agent-skills"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",

@@ -19,7 +19,11 @@
     "employer-branding",
     "sourcing",
     "apify",
-    "mcp"
+    "mcp",
+    "labor-market",
+    "people-analytics",
+    "job-postings",
+    "agent-skills"
   ],
   "userConfig": {
     "max_run_usd": {
