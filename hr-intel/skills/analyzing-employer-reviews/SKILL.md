@@ -4,7 +4,7 @@ description: Analyzes employee reviews of the user's company and its competitors
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.2
+  version: 0.1.3
 ---
 
 # Analyzing employer reviews

@@ -4,7 +4,7 @@ description: Sources candidates from public LinkedIn profiles via Apify. Maps th
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.2
+  version: 0.1.3
 ---
 
 # Sourcing candidates

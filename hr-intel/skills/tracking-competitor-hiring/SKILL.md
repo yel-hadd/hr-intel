@@ -4,7 +4,7 @@ description: Tracks what competitors are hiring for. Snapshots their open roles 
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.2
+  version: 0.1.3
 ---
 
 # Tracking competitor hiring

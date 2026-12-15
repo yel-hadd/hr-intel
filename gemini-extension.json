@@ -1,6 +1,6 @@
 {
   "name": "hr-intel",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Apify MCP server (OAuth sign-in) for the HR Intel skills. Install the skills with: npx skills add yel-hadd/hr-intel -a gemini-cli",
   "mcpServers": {
     "apify": {
