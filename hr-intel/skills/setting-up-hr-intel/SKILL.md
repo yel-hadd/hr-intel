@@ -4,7 +4,7 @@ description: Sets up and checks the HR Intel toolkit. Verifies the Apify MCP con
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # Setting up HR Intel

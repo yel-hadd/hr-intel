@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-15)
+
+- sourcing-candidates asks for missing role details and the personal-data questions in one reply, instead of two round-trips.
+- Eval suite: 22/22 runs pass on both Claude Opus 5.5 and Claude Sonnet 5.5 (2 runs per case).
+
 ## 0.1.0 (2026-12-15)
 
 First release.

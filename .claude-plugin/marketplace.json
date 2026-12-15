@@ -10,13 +10,30 @@
       "name": "hr-intel",
       "source": "./hr-intel",
       "description": "Live labor-market data for HR teams: salary benchmarks, competitor hiring signals, employer reviews, market-grounded job descriptions and candidate sourcing, powered by Apify.",
-      "version": "0.1.0",
-      "author": { "name": "Yassine El Haddad" },
+      "version": "0.1.1",
+      "author": {
+        "name": "Yassine El Haddad"
+      },
       "homepage": "https://github.com/yel-hadd/hr-intel",
       "license": "MIT",
-      "keywords": ["hr", "recruiting", "talent-acquisition", "compensation", "salary-benchmarking", "employer-branding", "sourcing", "apify", "mcp"],
+      "keywords": [
+        "hr",
+        "recruiting",
+        "talent-acquisition",
+        "compensation",
+        "salary-benchmarking",
+        "employer-branding",
+        "sourcing",
+        "apify",
+        "mcp"
+      ],
       "category": "productivity",
-      "tags": ["hr", "recruiting", "people-analytics", "market-intelligence"]
+      "tags": [
+        "hr",
+        "recruiting",
+        "people-analytics",
+        "market-intelligence"
+      ]
     }
   ]
 }

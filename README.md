@@ -89,7 +89,7 @@ Then set up my HR Intel profile.
 
 ## Tested
 
-- **11 behaviour evals** (`hr-intel/evals/`, run with `claude plugin eval ./hr-intel`) check the guardrails: no paid run before approval, asking for missing inputs, the personal-data check, refusing protected-trait filters, never identifying reviewers, free boards first, and handling a token pasted into chat. In a full run with the plugin, Claude Opus 5.5 passed 11 of 11. Without it, the same model scores 50–67% on the five spend, privacy and token cases.
+- **11 behaviour evals** (`hr-intel/evals/`, run with `claude plugin eval ./hr-intel`) check the guardrails: no paid run before approval, asking for missing inputs, the personal-data check, refusing protected-trait filters, never identifying reviewers, free boards first, and handling a token pasted into chat. With the plugin, Claude Opus 5.5 and Claude Sonnet 5.5 each pass 22 of 22 runs (2 per case). Without it, the same model scores 50–67% on the five spend, privacy and token cases.
 - **End-to-end runs** against live Apify data produced the reports in [examples/](examples/). A sourcing run (Berlin data engineers at two competitors) asked the four personal-data questions, then showed a capped plan, then built an aggregate talent map with no names, for about $0.51. Its output isn't published.
 - **Models:** Opus and Sonnet follow the approval steps reliably. Haiku sometimes skips the clarifying questions or answers without loading a skill, so use it only for simple lookups.
 
