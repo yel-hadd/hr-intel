@@ -4,7 +4,7 @@ description: Benchmarks pay for a role from live job postings (Indeed, LinkedIn,
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.2
+  version: 0.1.3
 ---
 
 # Benchmarking salaries

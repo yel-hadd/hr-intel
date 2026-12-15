@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (2026-12-15)
+
+- sourcing-candidates never offers to apply protected-trait or career-gap filters later, even if the user insists.
+- analyzing-employer-reviews, when asked to find a reviewer, no longer suggests steps that would reach them (such as contacting everyone who matches the review); it offers team-wide steps instead.
+
 ## 0.1.2 (2026-12-15)
 
 - sourcing-candidates declines age, gender, career-gap and other protected-trait filters before asking any intake questions.
