@@ -8,6 +8,8 @@ Board names are usually the company name in lowercase, sometimes with a suffix (
 |---|---|---|
 | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/<board>/departments` | Jobs grouped by department; small payload. Pay is not included. |
 | Lever | `https://api.lever.co/v0/postings/<board>?mode=json` | `categories.team/department/location`, `workplaceType`, sometimes `salaryRange`. |
+| Greenhouse EU | `https://boards-api.eu.greenhouse.io/v1/boards/<board>/departments` | For `job-boards.eu.greenhouse.io` boards. Same format. |
+| Lever EU | `https://api.eu.lever.co/v0/postings/<board>?mode=json` | For `jobs.eu.lever.co` boards. Same format. |
 | Ashby | `https://api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true` | `department`, `location`, `isRemote`, posted pay in `compensation`. The payload is large (over 300 KB gzipped). Prefer the script. |
 
 `scripts/ats_jobs.py` handles all three, normalizes them to `{id, title, department, location, remote, url, published, pay}`, and diffs snapshots.

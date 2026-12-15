@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "mcp__.*apify.*__call-actor",
+        "matcher": "mcp__.*[Aa]pify.*__call-actor",
         "hooks": [
           {
             "type": "command",

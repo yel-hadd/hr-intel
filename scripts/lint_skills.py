@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Lint hr-intel skills against the Agent Skills spec and this repo's rules. Exit 1 on any problem."""
+import json
 import pathlib
 import re
 import subprocess
@@ -7,7 +8,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "hr-intel" / "skills"
-ALLOWED = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}  # others break claude.ai uploads
+VERSION = json.loads((ROOT / "hr-intel" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
+ALLOWED = {"name", "description", "license", "metadata"}  # others break claude.ai uploads (AGENTS.md)
 LINK = re.compile(r"\]\(([^)#\s]+)\)")
 
 
@@ -52,7 +54,21 @@ def lint_skill(folder):
             errs.append(f"{md.name}: over 100 lines needs a '## Contents' section")
     if folder.name != "setting-up-hr-intel" and "<!-- hr-intel:gate:start -->" not in text:
         errs.append("paid skill missing the gate block markers")
+    m = re.search(r"^metadata:\n(?:[ \t].*\n)*?[ \t]+version:\s*(\S+)", text, re.M)
+    if not m or m.group(1) != VERSION:
+        errs.append(f"metadata.version must be {VERSION} (plugin.json), got {m and m.group(1)}")
     return errs
+
+
+def manifest_versions():
+    """Every manifest must carry the version in hr-intel/.claude-plugin/plugin.json."""
+    load = lambda rel: json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    found = {
+        "hr-intel/.codex-plugin/plugin.json": load("hr-intel/.codex-plugin/plugin.json")["version"],
+        ".claude-plugin/marketplace.json": load(".claude-plugin/marketplace.json")["plugins"][0]["version"],
+        "gemini-extension.json": load("gemini-extension.json")["version"],
+    }
+    return [f"{rel}: version {v} != {VERSION}" for rel, v in found.items() if v != VERSION]
 
 
 def main():
@@ -61,6 +77,9 @@ def main():
         for e in lint_skill(folder):
             print(f"{folder.name}: {e}")
             problems += 1
+    for e in manifest_versions():
+        print(e)
+        problems += 1
     problems += subprocess.call([sys.executable, str(ROOT / "scripts" / "sync_gate.py"), "--check"])
     print("lint: ok" if not problems else f"lint: {problems} problem(s)")
     return 1 if problems else 0

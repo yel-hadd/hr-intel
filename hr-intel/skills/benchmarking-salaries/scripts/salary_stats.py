@@ -51,7 +51,7 @@ def clean(rows):
         if not (PLAUSIBLE_ANNUAL[0] <= lo and hi <= PLAUSIBLE_ANNUAL[1]):
             dropped.append((r, "implausible annual amount"))
             continue
-        if lo > 0 and hi / lo > MAX_SPREAD:
+        if hi / lo > MAX_SPREAD:  # lo >= PLAUSIBLE_ANNUAL[0] here
             dropped.append((r, "range too wide to be a real band"))
             continue
         # Location is left out: boards spell it differently, and one employer posting the same

@@ -31,7 +31,7 @@ Read `hr-intel.config.md` first if it exists (competitors, careers URLs, spend c
 python3 <this skill's folder>/scripts/ats_jobs.py fetch "<careers URL or company name>"
 ```
 
-It tries Greenhouse, Lever and Ashby, prints a compact summary (totals, departments, locations, posted pay, newest roles) and saves a snapshot to `hr-intel-data/competitors/<board>-<date>.json`. Exit code 3 means no public board was found; exit code 4 means the board did not answer, so retry once rather than guessing. When you passed a company name instead of a URL, check that the roles and locations match that company, because a guessed board name can belong to another company. Save the board URL that worked back into the config.
+In Claude Code, give this Bash call `timeout: 600000`: a big board can take a minute to answer, and a name tries several boards. It tries Greenhouse, Lever and Ashby (EU-hosted Greenhouse and Lever too), prints a compact summary (totals, departments, locations, posted pay, newest roles) and saves a snapshot to `hr-intel-data/competitors/<board>-<date>.json`. Exit code 3 means no public board was found; exit code 4 means the board did not answer, so retry once rather than guessing. When you passed a company name instead of a URL, or the output starts with `WARNING`, check that the roles and locations match that company, because a guessed board name can belong to another company. Save the board URL that worked back into the config.
 
 No script runtime (chat apps)? Fetch the public endpoints in [reference.md](reference.md) with any web-fetch tool and summarize them the same way. These calls are free.
 

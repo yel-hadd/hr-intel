@@ -29,7 +29,7 @@
     "max_run_usd": {
       "type": "string",
       "title": "Hard cap per Apify run (USD)",
-      "description": "The guard hook blocks any Apify Actor run whose spend cap (maxTotalChargeUsd) is missing or above this value. Skills still ask you before every paid run.",
+      "description": "The guard hook blocks any Apify Actor run that is missing its spend cap (maxTotalChargeUsd) or item cap (maxItems), or whose spend cap is above this value. Skills still ask you before every paid run.",
       "default": "5"
     }
   },
@@ -39,6 +39,8 @@
       "mcp.apify.com",
       "boards-api.greenhouse.io",
       "api.lever.co",
+      "boards-api.eu.greenhouse.io",
+      "api.eu.lever.co",
       "api.ashbyhq.com"
     ]
   }

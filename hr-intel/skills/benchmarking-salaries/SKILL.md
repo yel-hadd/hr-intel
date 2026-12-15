@@ -29,7 +29,7 @@ Copy this checklist and tick it off:
 
 **1. Scope.** You need a job title, a seniority level and at least one location. If the title or location is missing, ask in plain text and stop. If only seniority is unclear, ask one structured question (`Mid-level (Recommended)` / `Senior` / `Lead / staff` / `Entry`). Add 1–2 common title variants yourself (for example "Data Analyst" + "Business Intelligence Analyst") and list them in the plan.
 
-**2. Free data first.** If competitors are in the config and use Ashby or Lever, their posted pay is free: run `python3 ../tracking-competitor-hiring/scripts/ats_jobs.py fetch <careers URL>` from this skill's folder (or use the tracking-competitor-hiring skill). Snapshots already in `hr-intel-data/competitors/` count too.
+**2. Free data first.** If competitors are in the config and use Ashby or Lever, their posted pay is free: run `python3 ../tracking-competitor-hiring/scripts/ats_jobs.py fetch <careers URL>` from this skill's folder (in Claude Code with `timeout: 600000`) (or use the tracking-competitor-hiring skill). Snapshots already in `hr-intel-data/competitors/` count too.
 
 **3. Plan.** Default plan per location: Indeed, 100 postings. Offer the extras as separate options, not by default:
 - Multi-board (LinkedIn + Indeed, salaries normalized), for thin markets
