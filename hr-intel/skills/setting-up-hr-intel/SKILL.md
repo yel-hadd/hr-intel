@@ -4,7 +4,7 @@ description: Sets up and checks the HR Intel toolkit. Verifies the Apify MCP con
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.1
+  version: 0.1.2
 ---
 
 # Setting up HR Intel
@@ -12,6 +12,8 @@ metadata:
 Goal: in under five minutes, the user has a working Apify connection and a saved profile, and knows what to ask next. Keep the tone friendly and brief. This skill spends nothing.
 
 **First, check the user's message for a pasted secret** (for example `apify_api_...`). If there is one, open your reply with: it is now exposed, so revoke it in Apify Console → Settings → API & Integrations and create a new one; it belongs in the agent's settings or environment, never in chat. Do not use, store or repeat it. Then continue, and repeat this warning in your final reply of the turn: a note written between tool calls may not be shown.
+
+**If the user asks where an API token should go, answer that first, even when Apify is already connected:** not in the chat and not in a project file that could be committed. Use browser sign-in (OAuth); where a token is unavoidable, put it in the agent's own settings or an environment variable set outside the project. Put this answer in your final reply of the turn, then continue with setup.
 
 ## Step 1: Check the Apify connection
 

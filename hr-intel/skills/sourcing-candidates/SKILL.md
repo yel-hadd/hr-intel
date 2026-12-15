@@ -4,7 +4,7 @@ description: Sources candidates from public LinkedIn profiles via Apify. Maps th
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.1
+  version: 0.1.2
 ---
 
 # Sourcing candidates
@@ -24,7 +24,7 @@ Read `hr-intel.config.md` first if it exists (competitors' LinkedIn pages, candi
 - [ ] 6. Outreach drafts + save with delete-by date
 ```
 
-**1. Brief.** Ask for anything missing in plain text. If the personal-data check (step 2) has not been done in this conversation, ask its questions in the same reply, so the user answers both at once. Then stop. Turn the must-haves into checkable criteria (for example "has shipped dbt models in production", not "strong data skills"). Target companies need LinkedIn company URLs; the config may have them.
+**1. Brief.** If the request filters by age, gender, ethnicity, nationality, religion, disability, family status, employment gaps or a proxy for them, open your reply by declining those filters in plain words, with the reason (discrimination law and fairness), and offer job-related criteria instead. Do this before any questions. Ask for anything missing in plain text. If the personal-data check (step 2) has not been done in this conversation, ask its questions in the same reply, so the user answers both at once. Then stop. Turn the must-haves into checkable criteria (for example "has shipped dbt models in production", not "strong data skills"). Target companies need LinkedIn company URLs; the config may have them.
 
 **2. Personal-data check.** This comes before any plan, estimate or Apify call. Before the first profile is collected in a conversation, ask ONE structured question call with these four questions (recommended option first):
 
