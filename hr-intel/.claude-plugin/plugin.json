@@ -1,7 +1,7 @@
 {
   "name": "hr-intel",
   "displayName": "HR Intel",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Live labor-market data for HR teams: salary benchmarks, competitor hiring signals, employer reviews, market-grounded job descriptions and candidate sourcing, powered by Apify. Every paid run is estimated, capped and approved by you first.",
   "author": {
     "name": "Yassine El Haddad",

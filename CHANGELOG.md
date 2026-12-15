@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 (2026-12-15)
 
+- sourcing-candidates declines age, gender, career-gap and other protected-trait filters before asking any intake questions.
+- setting-up-hr-intel answers "where should my API token go?" even when Apify is already connected.
 - Spend guard: also requires `maxItems` (pay-per-result Actors ignore `maxTotalChargeUsd`), rejects a cap of 0, below 0 or NaN, matches the claude.ai Apify connector, and accepts `$20` in the limit setting.
 - `ats_jobs.py`: reads the company from `careers.<company>.com` and `jobs.<company>.com` URLs instead of guessing `careers`/`jobs`; supports EU-hosted Greenhouse and Lever boards; warns when a URL's board was missing and a same-named board on another ATS was used; clean errors for a bad `--out` or `diff` file.
 - Lint checks that all manifests and skills carry the same version, and allows only the frontmatter keys AGENTS.md lists.

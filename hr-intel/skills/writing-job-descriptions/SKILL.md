@@ -4,7 +4,7 @@ description: Writes job descriptions grounded in live market data. Pulls 15-25 c
 license: MIT
 metadata:
   author: Yassine El Haddad
-  version: 0.1.1
+  version: 0.1.2
 ---
 
 # Writing job descriptions
